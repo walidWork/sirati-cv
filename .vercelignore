@@ -1,0 +1,15 @@
+# Local reference documents / screenshots that are not part of the app
+/*.pdf
+/*.docx
+/*.png
+/*.jpeg
+/*.jpg
+
+# Not needed to build/serve the Next.js app
+/services
+/supabase
+/scripts
+/PLAN.md
+/DEPLOY.md
+/AGENTS.md
+/.env.example

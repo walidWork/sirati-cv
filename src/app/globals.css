@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: "Source Serif 4", "IBM Plex Sans Arabic", "Iowan Old Style", Georgia,
+    serif;
+
+  --color-paper: #f6f5f2;
+  --color-ink: #141413;
+  --color-ink-soft: #5f5c57;
+  --color-line: #e2e0db;
+  --color-accent: #b4462a;
+  --color-accent-soft: #fbece6;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+/* Paper shadow for every `.cv-page` rendered inside the app (preview, cards). */
+.cv-shadow .cv-page,
+.cv-shadow.cv-page {
+  box-shadow:
+    0 1px 2px rgba(20, 20, 19, 0.06),
+    0 12px 32px rgba(20, 20, 19, 0.1);
+}
+
+/* Subtle page-boundary guides in the editor preview. */
+.cv-guides .cv-page {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(297mm - 1px),
+    rgba(180, 70, 42, 0.28) calc(297mm - 1px),
+    rgba(180, 70, 42, 0.28) 297mm
+  );
+  background-size: 100% 297mm;
+}
+
+textarea {
+  field-sizing: content;
+}
+
+/*
+ * Scaled-down live template used on the landing and templates pages.
+ * The frame is a query container with the paper's aspect ratio; the inner
+ * `.cv-page` (width 210mm ≈ 793.7px) is scaled so its width matches the frame.
+ * `scale(calc(length / length))` is CSS typed arithmetic; the declaration
+ * before it is the fallback for engines that don't support it yet.
+ */
+.mini-preview {
+  container-type: inline-size;
+}
+.mini-preview__inner {
+  transform: scale(var(--mini-scale, 0.45));
+  transform: scale(calc(100cqw / 793.7px));
+}
