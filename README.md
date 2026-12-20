@@ -1,5 +1,7 @@
 # Sirati — CV builder for students and junior job seekers
 
+**Live:** https://sirati-cv.vercel.app · **Source:** https://github.com/walidWork/sirati-cv
+
 Create a clear, single-column CV in **Arabic, French or English** (full RTL for Arabic), edit it with a live A4/Letter preview, and export it as **PDF, DOCX or plain text**.
 
 Built with Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS 4, Zod 4 and Supabase (auth + Postgres + RLS). PDF rendering runs in a separate headless-Chromium service (`services/exporter`).
